@@ -1,3 +1,4 @@
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -5,100 +6,355 @@
 <title>Kado kecil untukmu</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--a:#1f1746;--b:#4a3566;--c:#8a6670;--ink:#fff;--pink:#d9366b;--glass:rgba(255,255,255,.13);box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--a:#140e33;--b:#33234a;--c:#644750}}
-html,body{height:100%;margin:0}
-body{background:linear-gradient(var(--a),var(--b) 60%,var(--c));color:var(--ink);font-family:Montserrat,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-main{position:relative;z-index:1;width:min(88vw,360px);max-height:80%;overflow-y:auto;box-sizing:border-box;padding:22px;background:var(--glass);border:2px solid var(--ink);border-radius:28px;text-align:center}
-h1{font-size:1.25rem;margin:0 0 8px}
-p{line-height:1.6;margin:8px 0}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-button,a.btn{font:700 1rem Montserrat,system-ui,sans-serif;color:var(--ink);border:2px solid var(--ink);cursor:pointer;background:var(--pink);border-radius:30px;padding:10px 22px;text-decoration:none;display:inline-block}
-.grid button{aspect-ratio:1;padding:0;border-radius:14px;background:var(--glass);font-size:1.7rem}
-.grid button.open{background:rgba(255,255,255,.45)}
-.big{font-size:6rem;margin:6px 0}
-#surat{text-align:left;white-space:pre-wrap;font-size:.95rem}
-.f{position:fixed;bottom:-60px;animation:up linear infinite;opacity:.35;pointer-events:none}
-.o{border:2px solid var(--ink);border-radius:50%}
-@keyframes up{to{transform:translateY(-115vh)}}
-#balas{margin-top:16px;position:relative;z-index:1}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.f{display:none}}
-main.masuk{animation:masuk .7s cubic-bezier(.2,1.6,.4,1)}
-@keyframes masuk{from{opacity:0;transform:translateY(60px) scale(.7) rotate(-5deg)}}
-.grid button{animation:pop .5s cubic-bezier(.2,1.8,.4,1) backwards;transition:transform .15s}
-.grid button:active,button:active{transform:scale(.88)}
-@keyframes pop{from{transform:scale(0)}}
-.grid button.open{animation:balik .4s}
-@keyframes balik{0%{transform:rotateY(90deg)}60%{transform:rotateY(-15deg) scale(1.12)}}
-.grid button.open.pas{animation:girang .6s}
-@keyframes girang{30%{transform:scale(1.25) rotate(12deg)}60%{transform:scale(.95) rotate(-10deg)}}
-.big{display:inline-block;animation:goyang 1.6s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes goyang{0%,100%{transform:rotate(-5deg) scale(1.06,.94)}50%{transform:translateY(-14px) rotate(5deg) scale(.96,1.05)}}
-.o,.f{animation-name:ayun}
-@keyframes ayun{25%{translate:22px 0}75%{translate:-22px 0}to{transform:translateY(-115vh) rotate(25deg)}}
-#balas:not([hidden]){animation:denyut 1.1s ease-in-out infinite}
-@keyframes denyut{50%{transform:scale(1.1)}}
-.k{position:fixed;top:-20px;width:9px;height:15px;z-index:2;pointer-events:none;animation:jatuh 3s ease-in forwards}
-@keyframes jatuh{to{transform:translate(30px,108vh) rotate(900deg)}}
-@media (prefers-reduced-motion:reduce){main,.grid button,.big,#balas{animation:none!important}.k{display:none}}
-#lilin{display:block;margin:0 auto;overflow:visible}
-.api{transform-origin:80px 40px;animation:nyala .4s infinite alternate}
-@keyframes nyala{to{transform:scale(.88,1.12) rotate(4deg)}}
-.tiup .api{animation:padam 1.4s forwards}
-@keyframes padam{20%{transform:rotate(45deg) scale(.9,1.1)}35%{transform:rotate(20deg)}55%{transform:rotate(60deg) scale(.7)}70%{transform:rotate(30deg) scale(.8)}100%{transform:rotate(75deg) scale(0);opacity:0}}
-.asap{opacity:0}
-.mati .api{display:none}
-.mati .asap{animation:asap 2.8s ease-out forwards}
-@keyframes asap{15%{opacity:.9}to{opacity:0;transform:translateY(-35px)}}
-.stiker{display:block;width:120px;margin:6px auto;border-radius:24px}
-.foto{display:block;max-width:100%;max-height:42vh;margin:8px auto;box-sizing:border-box;border:8px solid #fff;border-bottom-width:28px;border-radius:6px;transform:rotate(-2deg)}
+/* ===== Warna dan dasar ===== */
+:root {
+  color-scheme: light;
+  --a: #1f1746;
+  --b: #4a3566;
+  --c: #8a6670;
+  --ink: #fff;
+  --pink: #d9366b;
+  --glass: rgba(255,255,255,.13);
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --a: #140e33; --b: #33234a; --c: #644750; }
+}
+html, body { height: 100%; margin: 0; }
+body {
+  background: linear-gradient(var(--a), var(--b) 60%, var(--c));
+  color: var(--ink);
+  font-family: Montserrat, system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ===== Kartu dan teks ===== */
+main {
+  position: relative;
+  z-index: 1;
+  width: min(88vw, 360px);
+  max-height: 80%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 22px;
+  background: var(--glass);
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  text-align: center;
+}
+h1 { font-size: 1.25rem; margin: 0 0 8px; }
+p { line-height: 1.6; margin: 8px 0; }
+#surat { text-align: left; white-space: pre-wrap; font-size: .95rem; }
+
+/* ===== Tombol dan kartu game ===== */
+button, a.btn {
+  font: 700 1rem Montserrat, system-ui, sans-serif;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  background: var(--pink);
+  border-radius: 30px;
+  padding: 10px 22px;
+  text-decoration: none;
+  display: inline-block;
+}
+button:active { transform: scale(.88); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.grid button {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 14px;
+  background: var(--glass);
+  font-size: 1.7rem;
+  animation: pop .5s cubic-bezier(.2,1.8,.4,1) backwards;
+  transition: transform .15s;
+}
+.grid button.open { background: rgba(255,255,255,.45); animation: balik .4s; }
+.grid button.open.pas { animation: girang .6s; }
+
+/* ===== Gambar ===== */
+.big {
+  display: inline-block;
+  font-size: 6rem;
+  margin: 6px 0;
+  transform-origin: 50% 100%;
+  animation: goyang 1.6s ease-in-out infinite;
+}
+.stiker { display: block; width: 120px; margin: 6px auto; border-radius: 24px; }
+.foto {
+  display: block;
+  max-width: 100%;
+  max-height: 42vh;
+  margin: 8px auto;
+  box-sizing: border-box;
+  border: 8px solid #fff;
+  border-bottom-width: 28px;
+  border-radius: 6px;
+  transform: rotate(-2deg);
+}
+
+/* ===== Lilin ===== */
+#lilin { display: block; margin: 0 auto; overflow: visible; }
+.api { transform-origin: 80px 40px; animation: nyala .4s infinite alternate; }
+.tiup .api { animation: padam 1.4s forwards; }
+.asap { opacity: 0; }
+.mati .api { display: none; }
+.mati .asap { animation: asap 2.8s ease-out forwards; }
+
+/* ===== Hiasan ===== */
+.f {
+  position: fixed;
+  bottom: -60px;
+  opacity: .35;
+  pointer-events: none;
+  animation: ayun linear infinite;
+}
+.o { border: 2px solid var(--ink); border-radius: 50%; }
+.k {
+  position: fixed;
+  top: -20px;
+  width: 9px;
+  height: 15px;
+  z-index: 2;
+  pointer-events: none;
+  animation: jatuh 3s ease-in forwards;
+}
+#balas { margin-top: 16px; position: relative; z-index: 1; }
+#balas:not([hidden]) { animation: denyut 1.1s ease-in-out infinite; }
+[hidden] { display: none !important; }
+main.masuk { animation: masuk .7s cubic-bezier(.2,1.6,.4,1); }
+
+/* ===== Animasi ===== */
+@keyframes masuk { from { opacity: 0; transform: translateY(60px) scale(.7) rotate(-5deg); } }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes balik {
+  0% { transform: rotateY(90deg); }
+  60% { transform: rotateY(-15deg) scale(1.12); }
+}
+@keyframes girang {
+  30% { transform: scale(1.25) rotate(12deg); }
+  60% { transform: scale(.95) rotate(-10deg); }
+}
+@keyframes goyang {
+  0%, 100% { transform: rotate(-5deg) scale(1.06,.94); }
+  50% { transform: translateY(-14px) rotate(5deg) scale(.96,1.05); }
+}
+@keyframes ayun {
+  25% { translate: 22px 0; }
+  75% { translate: -22px 0; }
+  to { transform: translateY(-115vh) rotate(25deg); }
+}
+@keyframes denyut { 50% { transform: scale(1.1); } }
+@keyframes jatuh { to { transform: translate(30px,108vh) rotate(900deg); } }
+@keyframes nyala { to { transform: scale(.88,1.12) rotate(4deg); } }
+@keyframes padam {
+  20% { transform: rotate(45deg) scale(.9,1.1); }
+  35% { transform: rotate(20deg); }
+  55% { transform: rotate(60deg) scale(.7); }
+  70% { transform: rotate(30deg) scale(.8); }
+  100% { transform: rotate(75deg) scale(0); opacity: 0; }
+}
+@keyframes asap {
+  15% { opacity: .9; }
+  to { opacity: 0; transform: translateY(-35px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  main, .grid button, .big, #balas { animation: none !important; }
+  .f, .k { display: none; }
+}
 </style>
 </head>
 <body>
 <main id="kartu" aria-live="polite"></main>
-<a id="balas" class="btn" hidden target="_blank" rel="noopener" href="https://wa.me/?text=Makasih%20kadonya%20%F0%9F%A5%B9%F0%9F%92%96">💌 Balas</a>
+<a id="balas" class="btn" hidden target="_blank" rel="noopener"
+   href="https://wa.me/?text=Makasih%20kadonya%20%F0%9F%A5%B9%F0%9F%92%96">💌 Balas</a>
+
 <script>
-const kartu=document.getElementById('kartu');
-function naik(isi,cls,n){for(let i=0;i<n;i++){const d=document.createElement('div');d.className='f '+cls;d.textContent=isi;const s=14+Math.random()*30;Object.assign(d.style,{left:Math.random()*95+'%',width:isi?'auto':s+'px',height:isi?'auto':s+'px',fontSize:s+'px',animationDuration:7+Math.random()*8+'s',animationDelay:-Math.random()*(isi?3:12)+'s'});document.body.appendChild(d)}}
-naik('','o',12);
-function masuk(){kartu.classList.remove('masuk');void kartu.offsetWidth;kartu.classList.add('masuk')}
-function konfeti(){for(let i=0;i<90;i++){const c=document.createElement('div');c.className='k';Object.assign(c.style,{left:Math.random()*100+'%',background:['#ff6f9f','#ffd34d','#5fe0c0','#7db4ff'][i%4],animationDelay:Math.random()+'s'});c.onanimationend=()=>c.remove();document.body.appendChild(c)}}
-function game(){
-masuk();
-kartu.innerHTML='<h1>A little game for you 🎁</h1><p>Balik 2 kartu yang sama! 🤭</p><div class="grid"></div>';
-const e=['🌺','🥳','💝','🎉','🧸','🍰'],deck=[...e,...e];
-for(let i=11;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
-let first=null,lock=false,pairs=0;
-deck.forEach((x,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Kartu '+(i+1));b.style.animationDelay=i*60+'ms';b.onanimationend=()=>b.style.animationDelay='0s';
-b.onclick=()=>{if(lock||b.classList.contains('open'))return;b.textContent=x;b.classList.add('open');b.setAttribute('aria-label',x);
-if(!first){first=b;return}
-const a=first;first=null;
-if(a.textContent===x){[a,b].forEach(k=>k.classList.add('pas'));if(++pairs===6)setTimeout(kue,700)}
-else{lock=true;setTimeout(()=>{[a,b].forEach(k=>{k.textContent='';k.classList.remove('open');k.setAttribute('aria-label','Kartu tertutup')});lock=false},700)}};
-kartu.querySelector('.grid').appendChild(b)})}
-function kue(){
-masuk();
-kartu.innerHTML='<h1>Make a wish 🎉</h1><svg id="lilin" viewBox="0 0 160 150" width="180" aria-hidden="true"><rect x="74" y="45" width="12" height="40" fill="#ffd34d"/><path d="M80 45v-7" stroke="#333" stroke-width="2"/><g class="api"><path d="M80 8C96 28 90 40 80 40S64 28 80 8Z" fill="#ffb02e"/><ellipse cx="80" cy="32" rx="4" ry="7" fill="#fff3b0"/></g><g class="asap" fill="none" stroke="#ddd" stroke-width="4" stroke-linecap="round"><path d="M80 36q-12-10 0-20t0-20"/></g><rect x="20" y="80" width="120" height="62" rx="12" fill="#ff8fb8"/><path d="M20 100V92q0-12 12-12h96q12 0 12 12v8q-12 16-24 0q-12 16-24 0q-12 16-24 0q-12 16-24 0q-12 16-24 0Z" fill="#fff6e9"/></svg><p>Tutup matamu, buat permintaan, lalu tiup lilinnya yaa!</p><button>Tiup lilin 🌬️</button>';
-kartu.querySelector('button').onclick=e=>{e.target.disabled=true;e.target.textContent='Fuuuh... 🌬️';const s=kartu.querySelector('#lilin');s.classList.add('tiup');setTimeout(()=>{s.classList.replace('tiup','mati');e.target.textContent='Yeay! ✨';konfeti()},1400);setTimeout(surat,4500)}}
-const teks=`Selamat bertambah umur yaa! Semoga kamu selalu sehat, hatinya tenang, dan hari-harimu dipenuhi hal baik 🫶
+const kartu = document.getElementById('kartu');
+
+// Gelembung dan hati yang melayang
+function naik(isi, cls, n) {
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('div');
+    d.className = 'f ' + cls;
+    d.textContent = isi;
+    const s = 14 + Math.random() * 30;
+    Object.assign(d.style, {
+      left: Math.random() * 95 + '%',
+      width: isi ? 'auto' : s + 'px',
+      height: isi ? 'auto' : s + 'px',
+      fontSize: s + 'px',
+      animationDuration: 7 + Math.random() * 8 + 's',
+      animationDelay: -Math.random() * (isi ? 3 : 12) + 's'
+    });
+    document.body.appendChild(d);
+  }
+}
+
+function masuk() {
+  kartu.classList.remove('masuk');
+  void kartu.offsetWidth;
+  kartu.classList.add('masuk');
+}
+
+function konfeti() {
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement('div');
+    c.className = 'k';
+    Object.assign(c.style, {
+      left: Math.random() * 100 + '%',
+      background: ['#ff6f9f', '#ffd34d', '#5fe0c0', '#7db4ff'][i % 4],
+      animationDelay: Math.random() + 's'
+    });
+    c.onanimationend = () => c.remove();
+    document.body.appendChild(c);
+  }
+}
+
+// 1. Game mencocokkan kartu
+function game() {
+  masuk();
+  kartu.innerHTML = '<h1>A little game for you 🎁</h1>' +
+    '<p>Balik 2 kartu yang sama! 🤭</p><div class="grid"></div>';
+  const e = ['🌺', '🥳', '💝', '🎉', '🧸', '🍰'];
+  const deck = [...e, ...e];
+  for (let i = 11; i > 0; i--) {
+    const j = Math.random() * (i + 1) | 0;
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  let first = null, lock = false, pairs = 0;
+  deck.forEach((x, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Kartu ' + (i + 1));
+    b.style.animationDelay = i * 60 + 'ms';
+    b.onanimationend = () => b.style.animationDelay = '0s';
+    b.onclick = () => {
+      if (lock || b.classList.contains('open')) return;
+      b.textContent = x;
+      b.classList.add('open');
+      b.setAttribute('aria-label', x);
+      if (!first) {
+        first = b;
+        return;
+      }
+      const a = first;
+      first = null;
+      if (a.textContent === x) {
+        [a, b].forEach(k => k.classList.add('pas'));
+        if (++pairs === 6) setTimeout(kue, 700);
+      } else {
+        lock = true;
+        setTimeout(() => {
+          [a, b].forEach(k => {
+            k.textContent = '';
+            k.classList.remove('open');
+            k.setAttribute('aria-label', 'Kartu tertutup');
+          });
+          lock = false;
+        }, 700);
+      }
+    };
+    kartu.querySelector('.grid').appendChild(b);
+  });
+}
+
+// 2. Tiup lilin
+function kue() {
+  masuk();
+  kartu.innerHTML = '<h1>Make a wish 🎉</h1>' +
+    '<svg id="lilin" viewBox="0 0 160 150" width="180" aria-hidden="true">' +
+    '<rect x="74" y="45" width="12" height="40" fill="#ffd34d"/>' +
+    '<path d="M80 45v-7" stroke="#333" stroke-width="2"/>' +
+    '<g class="api">' +
+    '<path d="M80 8C96 28 90 40 80 40S64 28 80 8Z" fill="#ffb02e"/>' +
+    '<ellipse cx="80" cy="32" rx="4" ry="7" fill="#fff3b0"/></g>' +
+    '<g class="asap" fill="none" stroke="#ddd" stroke-width="4" stroke-linecap="round">' +
+    '<path d="M80 36q-12-10 0-20t0-20"/></g>' +
+    '<rect x="20" y="80" width="120" height="62" rx="12" fill="#ff8fb8"/>' +
+    '<path d="M20 100V92q0-12 12-12h96q12 0 12 12v8q-12 16-24 0q-12 16-24 0' +
+    'q-12 16-24 0q-12 16-24 0q-12 16-24 0Z" fill="#fff6e9"/></svg>' +
+    '<p>Tutup matamu, buat permintaan, lalu tiup lilinnya yaa!</p>' +
+    '<button>Tiup lilin 🌬️</button>';
+  kartu.querySelector('button').onclick = e => {
+    e.target.disabled = true;
+    e.target.textContent = 'Fuuuh... 🌬️';
+    const s = kartu.querySelector('#lilin');
+    s.classList.add('tiup');
+    setTimeout(() => {
+      s.classList.replace('tiup', 'mati');
+      e.target.textContent = 'Yeay! ✨';
+      konfeti();
+    }, 1400);
+    setTimeout(surat, 4500);
+  };
+}
+
+// Isi surat (ubah di sini)
+const teks = `Selamat bertambah umur yaa! Semoga kamu selalu sehat, hatinya tenang, dan hari-harimu dipenuhi hal baik 🫶
 
 Di usia yang baru ini, semoga kamu makin kuat, makin sabar, dan makin percaya sama diri sendiri. Apa pun yang lagi kamu impikan, semoga satu per satu terwujud 💕
 
 Makasih sudah jadi teman yang baik. Semangat terus, aku selalu dukung kamu!
 
 Have a fabulous birthday 🥳`;
-function surat(){
-masuk();
-kartu.innerHTML='<img class="big stiker" alt="Kucing ulang tahun dengan balon" src="GAMBAR"><h1>Happy birthday yaw! 🥳</h1><p id="surat"></p>';
-const p=document.getElementById('surat'),h=[...teks];let i=0;
-const t=setInterval(()=>{p.textContent+=h[i++];kartu.scrollTop=kartu.scrollHeight;if(i>=h.length){clearInterval(t);konfeti();const g=new Image();g.className='big stiker';g.alt='Kucing membawa buket bunga';g.onload=()=>kartu.scrollTop=kartu.scrollHeight;g.src='GAMBAR';kartu.appendChild(g);naik('💗','',18);const n=document.createElement('button');n.textContent='Lihat foto kenangan 📸';n.onclick=()=>kenangan(0);kartu.appendChild(n);kartu.scrollTop=kartu.scrollHeight}},40)}
-const foto=["GAMBAR","GAMBAR","GAMBAR","GAMBAR"];
-function kenangan(i){
-kartu.innerHTML='<h1>Kenangan kita 📸</h1><img class="foto" alt="Foto kenangan '+(i+1)+'" src="'+foto[i]+'"><p>'+(i+1)+' / '+foto.length+'</p><button>'+(i<foto.length-1?'Foto berikutnya 👉':'Ulang dari awal 🔁')+'</button>';
-kartu.scrollTop=0;masuk();
-kartu.querySelector('button').onclick=()=>kenangan((i+1)%foto.length);
-if(i===foto.length-1){document.getElementById('balas').hidden=false;konfeti()}}
+
+// 3. Surat
+function surat() {
+  masuk();
+  kartu.innerHTML = '<img class="big stiker" alt="Kucing ulang tahun dengan balon" src="GAMBAR">' +
+    '<h1>Happy birthday yaw! 🥳</h1><p id="surat"></p>';
+  const p = document.getElementById('surat'), h = [...teks];
+  let i = 0;
+  const t = setInterval(() => {
+    p.textContent += h[i++];
+    kartu.scrollTop = kartu.scrollHeight;
+    if (i >= h.length) {
+      clearInterval(t);
+      konfeti();
+      const g = new Image();
+      g.className = 'big stiker';
+      g.alt = 'Kucing membawa buket bunga';
+      g.onload = () => kartu.scrollTop = kartu.scrollHeight;
+      g.src = 'GAMBAR';
+      kartu.appendChild(g);
+      naik('💗', '', 18);
+      const n = document.createElement('button');
+      n.textContent = 'Lihat foto kenangan 📸';
+      n.onclick = () => kenangan(0);
+      kartu.appendChild(n);
+      kartu.scrollTop = kartu.scrollHeight;
+    }
+  }, 40);
+}
+
+// 4. Foto kenangan
+const foto = ['GAMBAR', 'GAMBAR', 'GAMBAR', 'GAMBAR'];
+
+function kenangan(i) {
+  kartu.innerHTML = '<h1>Kenangan kita 📸</h1>' +
+    '<img class="foto" alt="Foto kenangan ' + (i + 1) + '" src="' + foto[i] + '">' +
+    '<p>' + (i + 1) + ' / ' + foto.length + '</p>' +
+    '<button>' + (i < foto.length - 1 ? 'Foto berikutnya 👉' : 'Ulang dari awal 🔁') + '</button>';
+  kartu.scrollTop = 0;
+  masuk();
+  kartu.querySelector('button').onclick = () => kenangan((i + 1) % foto.length);
+  if (i === foto.length - 1) {
+    document.getElementById('balas').hidden = false;
+    konfeti();
+  }
+}
+
+naik('', 'o', 12);
 game();
 </script>
 </body>
